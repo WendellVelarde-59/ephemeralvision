@@ -1,0 +1,10 @@
+﻿.progress { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: #d10a1f; z-index: 30; }
+.spot { position: fixed; inset: 0; pointer-events: none; z-index: 3; background: radial-gradient(250px at var(--x, -300px) var(--y, -300px), #d10a1f33, transparent); }
+.hide { opacity: 0; translate: 0 40px; }
+section { transition: opacity .6s, translate .6s; }
+h2:hover { animation: glitch .25s steps(2) 3; }
+@keyframes glitch { 33% { translate: -4px 2px; filter: drop-shadow(5px 0 red) drop-shadow(-5px 0 cyan); } 66% { translate: 4px -2px; } }
+.mood { position: fixed; right: 18px; bottom: 72px; z-index: 6; background: #000; color: #fff; border: 1px solid #fff; padding: 8px 14px; cursor: pointer; }
+body.blood header { background: #8b0011; }
+body.blood { background: #140003; }
+@media (prefers-reduced-motion: reduce) { h2:hover { animation: none; } section { transition: none; } }
