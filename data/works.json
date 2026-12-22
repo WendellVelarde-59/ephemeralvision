@@ -1,1 +1,7 @@
-{ "works": [] }
+{
+  "works": [
+    {
+      "title": "Design 1"
+    }
+  ]
+}
