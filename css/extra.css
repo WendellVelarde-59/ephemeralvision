@@ -8,3 +8,25 @@ h2:hover { animation: glitch .25s steps(2) 3; }
 body.blood header { background: #8b0011; }
 body.blood { background: #140003; }
 @media (prefers-reduced-motion: reduce) { h2:hover { animation: none; } section { transition: none; } }
+
+/* gallery redesign */
+#works { display: none; }
+.masonry { columns: 3 260px; column-gap: 12px; }
+.masonry figure { position: relative; break-inside: avoid; margin: 0 0 12px; overflow: hidden; border: 1px solid #333; background: #111; cursor: zoom-in; }
+.masonry img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: cover; filter: grayscale(1) contrast(1.15); transition: filter .3s, transform .3s; }
+.masonry figure:hover img, .masonry figure:focus-visible img { filter: none; transform: scale(1.04); }
+.masonry figcaption { position: absolute; inset: auto 0 0; padding: 30px 10px 8px; text-align: left; font-size: .9rem; background: linear-gradient(transparent, #000d); opacity: 0; transition: opacity .2s; }
+.masonry figure:hover figcaption, .masonry figure:focus-visible figcaption { opacity: 1; }
+.more { display: block; margin: 28px auto 0; background: #000; color: #fff; border: 1px solid #fff; padding: 12px 28px; text-transform: uppercase; cursor: pointer; }
+.more:hover { background: #d10a1f; }
+.lightbox { margin: auto; padding: 0; border: 0; background: none; color: #fff; text-align: center; max-width: 95vw; }
+.lightbox::backdrop { background: #000e; }
+.lightbox img { display: block; max-width: 92vw; max-height: 80vh; margin: auto; }
+.lightbox p { margin: 10px 0 2px; font-size: 1.1rem; }
+.lightbox a { color: #fff; text-decoration: underline; font: 400 .95rem "Roboto Condensed", sans-serif; text-transform: none; }
+.lightbox button { position: fixed; background: #d10a1f; color: #fff; border: 0; font-size: 2rem; line-height: 1; padding: 6px 16px; cursor: pointer; }
+.lightbox .prev { left: 8px; top: 50%; }
+.lightbox .next { right: 8px; top: 50%; }
+.lightbox .close { right: 12px; top: 12px; }
+@media (max-width: 600px) { .masonry { columns: 2; column-gap: 8px; } .masonry figure { margin-bottom: 8px; } }
+@media (hover: none) { .masonry img { filter: none; } .masonry figcaption { display: none; } }
