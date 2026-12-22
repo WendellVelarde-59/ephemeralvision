@@ -1,8 +1,8 @@
-{
-  "works": [
-    {
-      "title": "Design 1",
-      "image": "img/posts/logo.png"
-    }
-  ]
+﻿{
+    "works":  [
+                  {
+                      "title":  "EphemeralVision Logo",
+                      "image":  "img/posts/logo.png"
+                  }
+              ]
 }
