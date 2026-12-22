@@ -30,3 +30,15 @@ body.blood { background: #140003; }
 .lightbox .close { right: 12px; top: 12px; }
 @media (max-width: 600px) { .masonry { columns: 2; column-gap: 8px; } .masonry figure { margin-bottom: 8px; } }
 @media (hover: none) { .masonry img { filter: none; } .masonry figcaption { display: none; } }
+
+/* clean frames */
+#works { display: block !important; }
+#works .grid { max-width: 1100px; gap: 14px; }
+#works .grid .work { background: #0b0b0b; cursor: zoom-in; }
+#works .grid .work::before { display: none; }
+#works .grid .work img { object-fit: contain; padding: 6px; filter: none; transition: transform .3s; }
+#works .grid .work:hover img, #works .grid .work:focus-visible img { transform: scale(1.04); }
+#works .grid .work:focus-visible { outline: 3px solid #d10a1f; }
+.cap { position: absolute; inset: auto 0 0; z-index: 1; padding: 28px 10px 10px 64px; font: 700 .85rem "Roboto Condensed", sans-serif; text-align: left; text-transform: uppercase; background: linear-gradient(transparent, #000e); opacity: 0; transition: opacity .2s; }
+#works .grid .work:hover .cap, #works .grid .work:focus-visible .cap { opacity: 1; }
+@media (hover: none) { .cap { display: none; } }
