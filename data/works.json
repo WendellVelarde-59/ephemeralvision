@@ -1,7 +1,8 @@
 {
   "works": [
     {
-      "title": "Design 1"
+      "title": "Design 1",
+      "image": "img/posts/logo.png"
     }
   ]
 }
