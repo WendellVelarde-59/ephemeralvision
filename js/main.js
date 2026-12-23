@@ -1,4 +1,4 @@
-document.getElementById("year").textContent = new Date().getFullYear();
+﻿document.getElementById("year").textContent = new Date().getFullYear();
 
 const box = document.createElement("dialog");
 box.className = "viewer";
@@ -23,18 +23,19 @@ const faq = [["How do I order?","Message us on Facebook with your details."],["H
 
 document.querySelector("#contact").insertAdjacentHTML("beforebegin",
   '<section id="quote"><h2>Quote</h2>' +
-  items.map(([n,p]) => `<label class="pick"><input type="checkbox" data-name="${n}" value="${p}"> ${n} <b>from \u20b1${p}</b></label>`).join("") +
-  '<p id="total">Estimate: \u20b10</p><button id="send">Copy and message us</button></section>' +
+  items.map(([n,p]) => `<label class="pick"><input type="checkbox" data-name="${n}" value="${p}"> ${n}</label>`).join("") +
+  '<p id="total"></p><button id="send">Copy and message us</button></section>' +
   '<section id="faq"><h2>FAQ</h2>' + faq.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("") + '</section>');
 
 const picked = () => [...document.querySelectorAll(".pick input:checked")];
 const sum = () => picked().reduce((t,i) => t + Number(i.value), 0);
-document.querySelector("#quote").addEventListener("change", () => total.textContent = "Estimate: from \u20b1" + sum());
+document.querySelector("#quote").addEventListener("change", () => total.textContent = "");
 send.addEventListener("click", () => {
   if (!picked().length) return total.textContent = "Pick at least one service.";
-  const msg = "Hi! I'm interested in: " + picked().map(i => i.dataset.name).join(", ") + ". Estimate from \u20b1" + sum() + ".";
+  const msg = "Hi! I'm interested in: " + picked().map(i => i.dataset.name).join(", ") + ".";
   navigator.clipboard.writeText(msg).then(() => total.textContent = "Copied. Paste it in your message.", () => total.textContent = msg);
   window.open("https://www.facebook.com/profile.php?id=100094870407406", "_blank");
 });
 
 document.body.insertAdjacentHTML("beforeend", '<a href="#" class="top" aria-label="Back to top">&uarr;</a>');
+
